@@ -1,4 +1,4 @@
-const CACHE_NAME = "szigettudas-pwa-8a6f21cf7e";
+const CACHE_NAME = "szigettudas-pwa-60a9ad8391";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -6,7 +6,7 @@ const PRECACHE_URLS = [
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
-  "./_expo/static/js/web/index-62d6865b826c764c70ef42e438da4024.js"
+  "./app/static/js/web/index-b383c0fecb42f73caefd6327d5fddf89.js"
 ];
 
 function resolveScopedUrls(urls) {
@@ -54,7 +54,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Same-origin versioned static assets (works at / or /<repo>/ subpath): cache-first
-  if (url.pathname.includes('/_expo/static/')) {
+  if (
+    url.pathname.includes('/app/static/') ||
+    url.pathname.includes('/_expo/static/')
+  ) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>
